@@ -64,8 +64,7 @@ function quietBorder(color) {
  */
 const themes = {
   light: {
-    fillNormal: (color, bright) =>
-      towardSurface(`var(--color-${color}-100)`, bright ? 80 : 60),
+    fillNormal: normalFill,
     fillLoud: (color, bright) =>
       bright
         ? vivid(`var(--color-${color}-200)`, MAX_BOOST)
@@ -79,16 +78,16 @@ const themes = {
       bright ? `var(--color-${color}-950)` : 'var(--color-white)',
   },
   dark: {
-    fillNormal: (color) => towardSurface(`var(--color-${color}-100)`, 65),
+    fillNormal: normalFill,
     fillLoud: (color) => `var(--color-${color}-600)`,
     borderLoud: (color) => `var(--color-${color}-800)`,
     onLoud: (color) => `var(--color-${color}-50)`,
   },
 };
 
-/** Pale fills blend toward the surface, so they sit lighter than their stop. */
-function towardSurface(color, percent) {
-  return `color-mix(in oklab, ${color}, var(--c-surface-default) ${percent}%)`;
+/** The 100 stop: one step further from the page than the quiet fill's 50. */
+function normalFill(color) {
+  return `var(--color-${color}-100)`;
 }
 
 /** How much a solid's chroma is raised, at most, and the chroma it stops at. */
