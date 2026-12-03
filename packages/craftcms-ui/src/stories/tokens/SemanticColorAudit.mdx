@@ -1,0 +1,52 @@
+import {Canvas, Meta} from '@storybook/addon-docs/blocks';
+import * as AuditStories from './semantic-audit.stories';
+
+<Meta of={AuditStories} name="Docs" />
+
+# Semantic color audit
+
+The same meanings (on, pending, expired, warning, disabled) are drawn by several
+components. This page shows them side by side. The table is live: switch the
+theme in the toolbar, and every cell shows the color it actually renders.
+
+<Canvas of={AuditStories.ByMeaning} />
+
+In the on, pending, expired and warning rows, the dots match exactly. Badges and
+callouts take lighter or darker stops of the same scale, so they share a hue
+rather than a hex value. A `neutral` dot is the darker slate the disabled
+status is ringed in, since neutral doesn't mean disabled. A cell that changes
+hue from the rest of its row has drifted.
+
+## One meaning, one source
+
+| Meaning  | Status     | Variant   | Scale                                        |
+| -------- | ---------- | --------- | -------------------------------------------- |
+| On       | `enabled`  | `success` | `success`, from the enabled key colors       |
+| Live     | `live`     | —         | `--c-status-live-*`                          |
+| Pending  | `pending`  | `info`    | `info`, from the pending key colors          |
+| Expired  | `expired`  | `danger`  | `danger`, from the expired key colors        |
+| Warning  | `warning`  | `warning` | `yellow`                                     |
+| Disabled | `disabled` | `neutral` | `--c-status-disabled-*` (slate, with a ring) |
+
+- **Status colors lead.** `color-definitions.js` builds the `success`, `info`
+  and `danger` scales from the same key colors as the status tokens, so a
+  success callout, a success badge and an enabled dot can't drift apart.
+- **One dot.** `<craft-indicator>` draws every dot. `<craft-status>` is an
+  indicator that only takes a status. A `success`, `info` or `danger` dot draws
+  the enabled, pending or expired status dot.
+- **One status map.** `statusFill()` (and `StatusHtml::statusFill()` in PHP)
+  is the only place a status name becomes a color. `Color::tryFromStatus()`
+  only resolves color names such as `grey`.
+
+## Rules for app code
+
+- Name the meaning, not a palette color: `success` or `enabled` for on, never
+  `teal` or `emerald`; `warning`, never `amber`; `info` for pending; `danger`
+  for failure. In PHP, pass a `Variant`.
+- Disabled is the `disabled` status, not an outline ring or a warning badge.
+- Error text on the page is `--c-color-danger-on-quiet`. Error borders are
+  `--c-color-danger-border-loud`. `on-normal` is for text on a danger fill.
+- Static colors (`--c-color-static-<variant>-*`) don't change with the theme,
+  and keep 4.5:1 with their `on` text.
+- Palette colors are for things that have no meaning beyond their color: user
+  photos, entry type colors, decorative icons.
