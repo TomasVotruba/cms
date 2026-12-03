@@ -12,6 +12,32 @@ const contrastRatios = {
   base: [-1.2, 1, 1.1, 1.4, 2, 4, 5, 6.5, 10.21, 13.58, 17.04],
 };
 
+/*
+  The status key colors, which the success, info and danger scales are built
+  from too, so a success callout and a live dot share one hue. See
+  makeStatusColors() for how each is fitted to its contrast target.
+*/
+const statusKeys = {
+  light: {
+    enabled: {fill: '#009a5f', text: '#007a4a'},
+    pending: {fill: '#008ae2', text: '#006db4'},
+    expired: {fill: '#ff002f', text: '#d50026'},
+  },
+  dark: {
+    enabled: {fill: '#00ffa1', text: '#00ffa1'},
+    pending: {fill: '#009dff', text: '#5eb4ff'},
+    expired: {fill: '#ff4a4d', text: '#ff8e87'},
+  },
+};
+
+/**
+ * A status's light-theme keys, so its scale keeps that hue. The dark keys are
+ * near-neon, and would pull the pale stops toward them.
+ */
+const statusScaleKeys = (status) => [
+  ...new Set(Object.values(statusKeys.light[status])),
+];
+
 const slateColorKeys = ['#f3f7fc', '#cdd8e4', '#616d7b', '#3f4d5a', '#1f2933'];
 
 const colorKeys = {
@@ -146,6 +172,10 @@ const colorKeys = {
   stone: ['#fafaf9', '#e6e5e4', '#77716b', '#a4a09b', '#43403b', '#1b1917'],
   indigo: ['#f7f8fe', '#dde3fc', '#7d85f7', '#4334d3', '#25215f', '#141234'],
   base: slateColorKeys,
+  // Semantic scales, not palette swatches.
+  success: statusScaleKeys('enabled'),
+  info: statusScaleKeys('pending'),
+  danger: statusScaleKeys('expired'),
 };
 
 const backgroundColor = new BackgroundColor({
@@ -221,19 +251,6 @@ const statusSurfaces = {light: '#e6ecf4', dark: '#324912'};
 // Targets sit above 3 and 4.5. Leonardo can land up to 0.01 under its target,
 // and browsers mix and round the surface colors slightly differently.
 const statusRatios = {fill: 3.2, text: 4.55};
-
-const statusKeys = {
-  light: {
-    enabled: {fill: '#009a5f', text: '#007a4a'},
-    pending: {fill: '#008ae2', text: '#006db4'},
-    expired: {fill: '#ff002f', text: '#d50026'},
-  },
-  dark: {
-    enabled: {fill: '#00ffa1', text: '#00ffa1'},
-    pending: {fill: '#009dff', text: '#5eb4ff'},
-    expired: {fill: '#ff4a4d', text: '#ff8e87'},
-  },
-};
 
 const hexToRgb = (hex) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

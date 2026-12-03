@@ -49,23 +49,22 @@ export const neutralColors = ['white', 'gray', 'slate', 'black'] as const;
  */
 export const brightColors = ['amber', 'yellow', 'lime'] as const;
 
-/** Semantic meaning → palette color. */
+/**
+ * Scales whose 500 and 600 stops are too light for white text when mixed, so
+ * their light-theme solid takes the 600 stop alone.
+ */
+export const deepColors = ['success'] as const;
+
+/**
+ * Semantic meaning → the scale it takes its colors from. Success, info and
+ * danger have scales of their own, built from the status key colors, so they
+ * match the live, pending and expired dots.
+ */
 export const semanticColors = {
   neutral: 'slate',
   accent: 'blue',
-  info: 'blue',
-  success: 'emerald',
+  info: 'info',
+  success: 'success',
   warning: 'yellow',
-  danger: 'red',
-} as const;
-
-/** Status name → palette color. */
-export const statusColors = {
-  pending: 'sky',
-  off: 'red',
-  suspended: 'red',
-  expired: 'red',
-  disabled: 'gray',
-  inactive: 'gray',
-  on: 'teal',
+  danger: 'danger',
 } as const;

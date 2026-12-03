@@ -579,6 +579,89 @@
   --c-color-slate-on-quiet: var(--color-slate-800);
   --c-color-slate-on-normal: var(--color-slate-950);
   --c-color-slate-on-loud: var(--color-white);
+
+  /* info */
+  --c-color-info-fill-quiet: var(--color-info-50);
+  --c-color-info-fill-normal: color-mix(
+    in oklab,
+    var(--color-info-100),
+    var(--c-surface-default) 60%
+  );
+  --c-color-info-fill-loud: oklch(
+    from color-mix(in oklab, var(--color-info-600), var(--color-info-500)) l
+      max(c, min(c * 1.4, 0.2)) h
+  );
+  --c-color-info-border-quiet: color-mix(
+    in srgb,
+    var(--color-info-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-info-border-normal: var(--color-info-600);
+  --c-color-info-border-loud: color-mix(
+    in oklab,
+    oklch(
+      from color-mix(in oklab, var(--color-info-600), var(--color-info-500)) l
+        max(c, min(c * 1.4, 0.2)) h
+    ),
+    black 35%
+  );
+  --c-color-info-on-quiet: var(--color-info-800);
+  --c-color-info-on-normal: var(--color-info-950);
+  --c-color-info-on-loud: var(--color-white);
+
+  /* success */
+  --c-color-success-fill-quiet: var(--color-success-50);
+  --c-color-success-fill-normal: color-mix(
+    in oklab,
+    var(--color-success-100),
+    var(--c-surface-default) 60%
+  );
+  --c-color-success-fill-loud: oklch(
+    from var(--color-success-600) l max(c, min(c * 1.4, 0.2)) h
+  );
+  --c-color-success-border-quiet: color-mix(
+    in srgb,
+    var(--color-success-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-success-border-normal: var(--color-success-600);
+  --c-color-success-border-loud: color-mix(
+    in oklab,
+    oklch(from var(--color-success-600) l max(c, min(c * 1.4, 0.2)) h),
+    black 35%
+  );
+  --c-color-success-on-quiet: var(--color-success-800);
+  --c-color-success-on-normal: var(--color-success-950);
+  --c-color-success-on-loud: var(--color-white);
+
+  /* danger */
+  --c-color-danger-fill-quiet: var(--color-danger-50);
+  --c-color-danger-fill-normal: color-mix(
+    in oklab,
+    var(--color-danger-100),
+    var(--c-surface-default) 60%
+  );
+  --c-color-danger-fill-loud: oklch(
+    from color-mix(in oklab, var(--color-danger-600), var(--color-danger-500)) l
+      max(c, min(c * 1.4, 0.2)) h
+  );
+  --c-color-danger-border-quiet: color-mix(
+    in srgb,
+    var(--color-danger-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-danger-border-normal: var(--color-danger-600);
+  --c-color-danger-border-loud: color-mix(
+    in oklab,
+    oklch(
+      from color-mix(in oklab, var(--color-danger-600), var(--color-danger-500))
+        l max(c, min(c * 1.4, 0.2)) h
+    ),
+    black 35%
+  );
+  --c-color-danger-on-quiet: var(--color-danger-800);
+  --c-color-danger-on-normal: var(--color-danger-950);
+  --c-color-danger-on-loud: var(--color-white);
 }
 
 [data-theme='dark'],
@@ -975,11 +1058,69 @@
   --c-color-slate-on-quiet: var(--color-slate-800);
   --c-color-slate-on-normal: var(--color-slate-950);
   --c-color-slate-on-loud: var(--color-slate-50);
+
+  /* info */
+  --c-color-info-fill-quiet: var(--color-info-50);
+  --c-color-info-fill-normal: color-mix(
+    in oklab,
+    var(--color-info-100),
+    var(--c-surface-default) 65%
+  );
+  --c-color-info-fill-loud: var(--color-info-600);
+  --c-color-info-border-quiet: color-mix(
+    in srgb,
+    var(--color-info-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-info-border-normal: var(--color-info-600);
+  --c-color-info-border-loud: var(--color-info-800);
+  --c-color-info-on-quiet: var(--color-info-800);
+  --c-color-info-on-normal: var(--color-info-950);
+  --c-color-info-on-loud: var(--color-info-50);
+
+  /* success */
+  --c-color-success-fill-quiet: var(--color-success-50);
+  --c-color-success-fill-normal: color-mix(
+    in oklab,
+    var(--color-success-100),
+    var(--c-surface-default) 65%
+  );
+  --c-color-success-fill-loud: var(--color-success-600);
+  --c-color-success-border-quiet: color-mix(
+    in srgb,
+    var(--color-success-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-success-border-normal: var(--color-success-600);
+  --c-color-success-border-loud: var(--color-success-800);
+  --c-color-success-on-quiet: var(--color-success-800);
+  --c-color-success-on-normal: var(--color-success-950);
+  --c-color-success-on-loud: var(--color-success-50);
+
+  /* danger */
+  --c-color-danger-fill-quiet: var(--color-danger-50);
+  --c-color-danger-fill-normal: color-mix(
+    in oklab,
+    var(--color-danger-100),
+    var(--c-surface-default) 65%
+  );
+  --c-color-danger-fill-loud: var(--color-danger-600);
+  --c-color-danger-border-quiet: color-mix(
+    in srgb,
+    var(--color-danger-400),
+    transparent var(--c-color-border-quiet-transparency)
+  );
+  --c-color-danger-border-normal: var(--color-danger-600);
+  --c-color-danger-border-loud: var(--color-danger-800);
+  --c-color-danger-on-quiet: var(--color-danger-800);
+  --c-color-danger-on-normal: var(--color-danger-950);
+  --c-color-danger-on-loud: var(--color-danger-50);
 }
 
 /*
-  Semantic colors alias the theme's colors. A neutral card re-resolves them,
-  so it doesn't take a tinted card's colors (see utils.js).
+  Semantic colors without a scale of their own alias the theme's colors. A
+  neutral card re-resolves them, so it doesn't take a tinted card's colors (see
+  utils.js).
 */
 :root,
 [data-theme],
@@ -1015,28 +1156,6 @@
   --c-color-accent-on-normal: var(--c-color-blue-on-normal);
   --c-color-accent-on-loud: var(--c-color-blue-on-loud);
 
-  /* info */
-  --c-color-info-fill-quiet: var(--c-color-blue-fill-quiet);
-  --c-color-info-fill-normal: var(--c-color-blue-fill-normal);
-  --c-color-info-fill-loud: var(--c-color-blue-fill-loud);
-  --c-color-info-border-quiet: var(--c-color-blue-border-quiet);
-  --c-color-info-border-normal: var(--c-color-blue-border-normal);
-  --c-color-info-border-loud: var(--c-color-blue-border-loud);
-  --c-color-info-on-quiet: var(--c-color-blue-on-quiet);
-  --c-color-info-on-normal: var(--c-color-blue-on-normal);
-  --c-color-info-on-loud: var(--c-color-blue-on-loud);
-
-  /* success */
-  --c-color-success-fill-quiet: var(--c-color-emerald-fill-quiet);
-  --c-color-success-fill-normal: var(--c-color-emerald-fill-normal);
-  --c-color-success-fill-loud: var(--c-color-emerald-fill-loud);
-  --c-color-success-border-quiet: var(--c-color-emerald-border-quiet);
-  --c-color-success-border-normal: var(--c-color-emerald-border-normal);
-  --c-color-success-border-loud: var(--c-color-emerald-border-loud);
-  --c-color-success-on-quiet: var(--c-color-emerald-on-quiet);
-  --c-color-success-on-normal: var(--c-color-emerald-on-normal);
-  --c-color-success-on-loud: var(--c-color-emerald-on-loud);
-
   /* warning */
   --c-color-warning-fill-quiet: var(--c-color-yellow-fill-quiet);
   --c-color-warning-fill-normal: var(--c-color-yellow-fill-normal);
@@ -1047,17 +1166,6 @@
   --c-color-warning-on-quiet: var(--c-color-yellow-on-quiet);
   --c-color-warning-on-normal: var(--c-color-yellow-on-normal);
   --c-color-warning-on-loud: var(--c-color-yellow-on-loud);
-
-  /* danger */
-  --c-color-danger-fill-quiet: var(--c-color-red-fill-quiet);
-  --c-color-danger-fill-normal: var(--c-color-red-fill-normal);
-  --c-color-danger-fill-loud: var(--c-color-red-fill-loud);
-  --c-color-danger-border-quiet: var(--c-color-red-border-quiet);
-  --c-color-danger-border-normal: var(--c-color-red-border-normal);
-  --c-color-danger-border-loud: var(--c-color-red-border-loud);
-  --c-color-danger-on-quiet: var(--c-color-red-on-quiet);
-  --c-color-danger-on-normal: var(--c-color-red-on-normal);
-  --c-color-danger-on-loud: var(--c-color-red-on-loud);
 }
 
 .cp-color-red,
