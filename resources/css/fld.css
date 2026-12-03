@@ -29,7 +29,7 @@
 }
 
 .errors > .layoutdesigner > .fld-container {
-  border: 1px solid var(--c-color-danger-border-normal);
+  border: 1px solid var(--c-color-danger-border-loud);
 }
 
 /* Workspace: content tabs (and the New Tab button below them) fill one pane;

@@ -220,7 +220,7 @@ craft-markdown-field:defined .markdown-field-char-counter {
 }
 
 craft-markdown-field:defined .markdown-field-char-counter.negative-chars-left {
-  color: var(--c-color-danger-on-normal) !important;
+  color: var(--c-color-danger-on-quiet) !important;
 }
 
 craft-markdown-field:defined .markdown-field-type-indicator {

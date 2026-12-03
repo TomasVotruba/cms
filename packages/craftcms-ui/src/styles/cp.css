@@ -71,7 +71,7 @@
 }
 
 .error-list {
-  color: var(--c-color-danger-on-normal);
+  color: var(--c-color-danger-on-quiet);
   list-style: none;
   padding: 0;
   margin: 0;

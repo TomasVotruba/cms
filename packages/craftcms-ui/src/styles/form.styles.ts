@@ -85,7 +85,7 @@ export const baseComboboxStyles = css`
 
 export const baseFieldStyles = css`
   :host([invalid]) {
-    color: var(--c-color-danger-on-normal);
+    color: var(--c-color-danger-on-quiet);
 
     ::slotted([slot='input']) {
       border-color: var(--c-color-danger-border-loud);

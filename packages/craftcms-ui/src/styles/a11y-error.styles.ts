@@ -12,7 +12,7 @@ import {css} from 'lit';
 export default css`
   .a11y-error {
     position: relative;
-    outline: 2px solid var(--c-color-danger-border-normal) !important;
+    outline: 2px solid var(--c-color-danger-border-loud) !important;
     background-color: rgba(255, 0, 0, 0.1) !important;
 
     &:after {

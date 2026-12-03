@@ -38,7 +38,7 @@ export const charsLeftStyles = css`
   }
 
   .chars-left[data-negative] {
-    color: var(--c-color-danger-on-normal);
+    color: var(--c-color-danger-on-quiet);
   }
 `;
 
