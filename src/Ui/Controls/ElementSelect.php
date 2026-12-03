@@ -579,7 +579,7 @@ class ElementSelect extends Control implements ReadableValueControl, WritableVal
         $definition = is_string($definition) ? ['label' => $definition] : $definition;
 
         $statusHtml = app(StatusHtml::class);
-        $color = $definition['color'] ?? $statusHtml->statusFill($status) ?? Color::tryFromStatus($status) ?? Color::Gray;
+        $color = $definition['color'] ?? $statusHtml->indicatorFill($status);
 
         return [
             'fill' => $color instanceof BackedEnum ? $color->value : (string) $color,

@@ -40,7 +40,7 @@ readonly class StatusHtml
             ]);
         }
 
-        $color = Arr::get($attributes, 'color') ?? $this->statusFill($status) ?? Color::tryFromStatus($status) ?? Color::Gray;
+        $color = Arr::get($attributes, 'color') ?? $this->indicatorFill($status);
         $attributes = [];
 
         if ($color instanceof BackedEnum) {
@@ -74,6 +74,15 @@ readonly class StatusHtml
             'warning' => 'warning',
             default => null,
         };
+    }
+
+    /**
+     * Returns the `craft-indicator` fill for any status: its {@see statusFill()}, the color it
+     * names, or gray.
+     */
+    public function indicatorFill(string $status): string
+    {
+        return $this->statusFill($status) ?? (Color::tryFromStatus($status) ?? Color::Gray)->value;
     }
 
     /**
@@ -162,7 +171,7 @@ readonly class StatusHtml
         if (is_string($config)) {
             $config = ['label' => $config];
         }
-        $config['color'] ??= $this->statusFill($status) ?? Color::tryFromStatus($status) ?? Color::Gray;
+        $config['color'] ??= $this->indicatorFill($status);
         $config['shape'] ??= $this->statusShape($status);
         $config['label'] ??= match ($status) {
             'draft' => t('Draft'),
