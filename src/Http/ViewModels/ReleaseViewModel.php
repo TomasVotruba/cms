@@ -8,6 +8,7 @@ use CraftCms\Cms\Auth\SessionAuth;
 use CraftCms\Cms\Cms;
 use CraftCms\Cms\Console\SchedulerHeartbeat;
 use CraftCms\Cms\Cp\Enums\Appearance;
+use CraftCms\Cms\Cp\Enums\Variant;
 use CraftCms\Cms\Cp\Html\ContentHtml;
 use CraftCms\Cms\Cp\Html\ElementHtml;
 use CraftCms\Cms\Cp\RequestedSite;
@@ -23,7 +24,6 @@ use CraftCms\Cms\Release\Exceptions\ReleaseException;
 use CraftCms\Cms\Release\Models\Release;
 use CraftCms\Cms\Release\Models\ReleaseItem;
 use CraftCms\Cms\Release\Releases;
-use CraftCms\Cms\Shared\Enums\Color;
 use CraftCms\Cms\Support\DateTimeHelper;
 use CraftCms\Cms\Support\Facades\HtmlSanitizers;
 use CraftCms\Cms\Support\Facades\I18N;
@@ -292,10 +292,10 @@ class ReleaseViewModel extends ViewModel
             $errors = $readiness?->itemErrors[$item->id] ?? [];
             $warnings = $readiness?->itemWarnings[$item->id] ?? [];
             [$label, $color] = match (true) {
-                $item->publishedAt !== null => [t('Published {date}', ['date' => $this->formatDate($item->publishedAt)]), Color::Emerald],
-                $errors !== [] => [t('Blocked'), Color::Red],
-                $warnings !== [] => [t('Ready with warnings'), Color::Amber],
-                default => [t('Ready'), Color::Emerald],
+                $item->publishedAt !== null => [t('Published {date}', ['date' => $this->formatDate($item->publishedAt)]), Variant::Success],
+                $errors !== [] => [t('Blocked'), Variant::Danger],
+                $warnings !== [] => [t('Ready with warnings'), Variant::Warning],
+                default => [t('Ready'), Variant::Success],
             };
             $issues = [...$errors, ...$warnings];
 

@@ -1156,7 +1156,8 @@ it('adapts node endpoint requests and renders serialized cells in the shared tab
   expect(host.querySelector('tbody strong')?.textContent).toBe('42');
   const status = page.getByRole('img', {name: 'Disabled', exact: true});
   await expect.element(status).toBeVisible();
-  expect(getComputedStyle(status.element()).backgroundColor).toMatch(
+  // Disabled draws the disabled status dot, filled like every other status.
+  expect(getComputedStyle(status.element()).backgroundColor).not.toMatch(
     /^rgba\(.*?,\s*0\)$/
   );
   const headers = Array.from(host.querySelectorAll('thead th'));

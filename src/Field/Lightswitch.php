@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CraftCms\Cms\Field;
 
+use CraftCms\Cms\Cp\Enums\Variant;
 use CraftCms\Cms\Cp\Html\StatusHtml;
 use CraftCms\Cms\Element\Contracts\ElementInterface;
 use CraftCms\Cms\Element\Queries\Contracts\ElementQueryInterface;
@@ -197,7 +198,7 @@ class Lightswitch extends Field implements DefaultableFieldInterface, InlineEdit
             (! $this->showLabelsInCards || ! $canShowLabel)
         ) {
             return app(StatusHtml::class)->statusLabelHtml([
-                'color' => $value ? ColorEnum::Teal : ColorEnum::Gray,
+                'color' => $value ? Variant::Success : ColorEnum::Gray,
                 'label' => $this->getUiLabel(),
                 'icon' => $value ? 'check' : 'xmark-large',
             ]);
@@ -205,7 +206,7 @@ class Lightswitch extends Field implements DefaultableFieldInterface, InlineEdit
 
         if (($value && $this->onLabel) || (! $value && $this->offLabel)) {
             return app(StatusHtml::class)->statusLabelHtml([
-                'color' => $value ? ColorEnum::Teal : ColorEnum::Gray,
+                'color' => $value ? Variant::Success : ColorEnum::Gray,
                 'label' => t($value ? $this->onLabel : $this->offLabel, category: 'site'),
                 'icon' => $value ? 'check' : 'xmark-large',
             ]);

@@ -266,8 +266,8 @@
 
   .cp-header-bar__mode {
     --c-icon-size: var(--cp-chrome-icon-size);
-    /* The light theme's quiet text is brown; the loud fill is amber, and
-       still 4.6:1 against the header. */
+    /* The light theme's quiet text is brown; the loud fill is the warning
+       yellow, and still 4.6:1 against the header. */
     --c-color-neutral-on-quiet: light-dark(
       var(--c-color-warning-fill-loud),
       var(--c-color-warning-on-quiet)

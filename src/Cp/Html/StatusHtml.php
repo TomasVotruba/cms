@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CraftCms\Cms\Cp\Html;
 
+use BackedEnum;
 use CraftCms\Cms\Component\Contracts\Statusable;
 use CraftCms\Cms\Cp\Icons;
 use CraftCms\Cms\Shared\Enums\Color;
@@ -42,7 +43,7 @@ readonly class StatusHtml
         $color = Arr::get($attributes, 'color') ?? $this->statusFill($status) ?? Color::tryFromStatus($status) ?? Color::Gray;
         $attributes = [];
 
-        if ($color instanceof Color) {
+        if ($color instanceof BackedEnum) {
             $color = $color->value;
         }
 
@@ -125,7 +126,7 @@ readonly class StatusHtml
             'shape' => null,
         ];
 
-        if ($config['color'] instanceof Color) {
+        if ($config['color'] instanceof BackedEnum) {
             $config['color'] = $config['color']->value;
         }
 

@@ -16,7 +16,7 @@
   </template>
   <template v-else-if="plugin.isInstalled">
     <div class="flex gap-1 items-center">
-      <craft-badge fill="warning">{{ t('Disabled') }}</craft-badge>
+      <craft-badge fill="disabled">{{ t('Disabled') }}</craft-badge>
       <template v-if="plugin.isForceDisabled">
         <craft-info-icon>
           {{

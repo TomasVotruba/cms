@@ -18,7 +18,7 @@
   type ReviewerSection = {
     reviewers: Reviewer[];
     label: string;
-    fill: 'teal' | 'sky';
+    fill: 'success' | 'pending';
   };
 
   const props = defineProps<{
@@ -41,18 +41,18 @@
     remaining: Reviewer[] | undefined
   ): ReviewerSection[] {
     return [
-      {reviewers: approved ?? [], label: t('Approved'), fill: 'teal'},
+      {reviewers: approved ?? [], label: t('Approved'), fill: 'success'},
       {
         reviewers: carried ?? [],
         label: t('Approved previously'),
-        fill: 'teal',
+        fill: 'success',
       },
       {
         reviewers: required ?? [],
         label: t('Approval required'),
-        fill: 'sky',
+        fill: 'pending',
       },
-      {reviewers: remaining ?? [], label: t('Pending'), fill: 'sky'},
+      {reviewers: remaining ?? [], label: t('Pending'), fill: 'pending'},
     ];
   }
 

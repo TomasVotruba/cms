@@ -13,6 +13,7 @@ use CraftCms\Cms\Auth\Impersonation;
 use CraftCms\Cms\Auth\OAuth\OAuth;
 use CraftCms\Cms\Cms;
 use CraftCms\Cms\Cp\Data\ActionItem;
+use CraftCms\Cms\Cp\Enums\Variant;
 use CraftCms\Cms\Cp\Html\StatusHtml;
 use CraftCms\Cms\Database\Table;
 use CraftCms\Cms\Edition;
@@ -540,7 +541,7 @@ class User extends Element implements AuthenticatableContract, AuthorizableContr
             ],
             self::STATUS_LOCKED => [
                 'label' => t('Locked'),
-                'color' => Color::Red,
+                'color' => Variant::Danger,
             ],
             self::STATUS_INACTIVE => [
                 'label' => t('Inactive'),
@@ -814,7 +815,7 @@ class User extends Element implements AuthenticatableContract, AuthorizableContr
             'isCredentialed' => [
                 'label' => t('Credentialed'),
                 'placeholder' => fn () => Template::raw(app(StatusHtml::class)->statusLabelHtml([
-                    'color' => Color::Teal,
+                    'color' => Variant::Success,
                     'label' => t('Credentialed'),
                     'icon' => 'check',
                 ])),
@@ -826,7 +827,7 @@ class User extends Element implements AuthenticatableContract, AuthorizableContr
             'is2faEnabled' => [
                 'label' => t('Two-Step Verification'),
                 'placeholder' => fn () => Template::raw(app(StatusHtml::class)->statusLabelHtml([
-                    'color' => Color::Teal,
+                    'color' => Variant::Success,
                     'label' => t('Two-Step Verification'),
                     'icon' => 'check',
                 ])),
@@ -2114,7 +2115,7 @@ XML;
                 $enabled = app(AuthMethods::class)->hasActiveMethod($this);
                 if ($this->viewMode === 'cards') {
                     return app(StatusHtml::class)->statusLabelHtml([
-                        'color' => $enabled ? Color::Teal : Color::Gray,
+                        'color' => $enabled ? Variant::Success : Color::Gray,
                         'label' => t('Two-Step Verification'),
                         'icon' => $enabled ? 'check' : 'xmark-large',
                     ]);
@@ -2137,7 +2138,7 @@ XML;
                 $value = $this->getIsCredentialed();
                 if ($this->viewMode === 'cards') {
                     return app(StatusHtml::class)->statusLabelHtml([
-                        'color' => $value ? Color::Teal : Color::Gray,
+                        'color' => $value ? Variant::Success : Color::Gray,
                         'label' => t('Credentialed'),
                         'icon' => $value ? 'check' : 'xmark-large',
                     ]);

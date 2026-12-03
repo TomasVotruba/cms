@@ -351,7 +351,7 @@ abstract class BaseField extends FieldLayoutElement
             $indicators[] = [
                 'label' => t('This field has a tip'),
                 'icon' => 'lightbulb',
-                'iconColor' => 'sky',
+                'iconColor' => 'info',
             ];
         }
 
@@ -359,7 +359,7 @@ abstract class BaseField extends FieldLayoutElement
             $indicators[] = [
                 'label' => t('This field has a warning'),
                 'icon' => 'alert',
-                'iconColor' => 'amber',
+                'iconColor' => 'warning',
             ];
         }
 

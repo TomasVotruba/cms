@@ -404,8 +404,6 @@
                 h('craft-indicator', {
                   fill: status.fill,
                   label: status.label ?? undefined,
-                  appearance:
-                    status.value === 'disabled' ? 'outline' : undefined,
                 }),
                 rendered,
               ]);

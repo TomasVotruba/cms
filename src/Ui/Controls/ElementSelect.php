@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CraftCms\Cms\Ui\Controls;
 
+use BackedEnum;
 use CraftCms\Cms\Asset\Elements\Asset;
 use CraftCms\Cms\Component\Contracts\Colorable;
 use CraftCms\Cms\Condition\Conditions;
@@ -581,7 +582,7 @@ class ElementSelect extends Control implements ReadableValueControl, WritableVal
         $color = $definition['color'] ?? $statusHtml->statusFill($status) ?? Color::tryFromStatus($status) ?? Color::Gray;
 
         return [
-            'fill' => $color instanceof Color ? $color->value : (string) $color,
+            'fill' => $color instanceof BackedEnum ? $color->value : (string) $color,
             'shape' => $statusHtml->statusShape($status),
             'label' => (string) ($definition['label'] ?? ucfirst($status)),
             'draft' => false,

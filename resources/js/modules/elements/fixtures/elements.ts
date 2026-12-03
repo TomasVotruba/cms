@@ -237,9 +237,9 @@ export interface SampleElement {
 }
 
 const statusPayloads: Record<string, SampleElement['status']> = {
-  live: {fill: 'teal', label: 'Live', draft: false},
-  pending: {fill: 'sky', label: 'Pending', draft: false},
-  expired: {fill: 'red', label: 'Expired', draft: false},
+  live: {fill: 'live', label: 'Live', draft: false},
+  pending: {fill: 'pending', label: 'Pending', draft: false},
+  expired: {fill: 'expired', label: 'Expired', draft: false},
   disabled: {fill: 'gray', label: 'Disabled', draft: false},
 };
 

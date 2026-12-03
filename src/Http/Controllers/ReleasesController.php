@@ -6,6 +6,7 @@ namespace CraftCms\Cms\Http\Controllers;
 
 use CraftCms\Cms\Cms;
 use CraftCms\Cms\Cp\Data\ActionItem;
+use CraftCms\Cms\Cp\Enums\Variant;
 use CraftCms\Cms\Database\Table;
 use CraftCms\Cms\Element\Contracts\ElementInterface;
 use CraftCms\Cms\Http\Requests\TableRequest;
@@ -17,7 +18,6 @@ use CraftCms\Cms\Http\ViewModels\ReleaseViewModel;
 use CraftCms\Cms\Release\Enums\ReleaseStatus;
 use CraftCms\Cms\Release\Models\Release;
 use CraftCms\Cms\Release\Releases;
-use CraftCms\Cms\Shared\Enums\Color;
 use CraftCms\Cms\Support\Arr;
 use CraftCms\Cms\Support\DateTimeHelper;
 use CraftCms\Cms\Support\Facades\I18N;
@@ -95,7 +95,7 @@ class ReleasesController
                         'fill' => $release->status->color()->value,
                     ]),
                     $blocked ? Html::tag('craft-badge', Html::encode(t('Blocked')), [
-                        'fill' => Color::Red->value,
+                        'fill' => Variant::Danger->value,
                     ]) : null,
                 ])), ['class' => 'flex flex-wrap gap-xs'])],
                 'date' => $date === null ? t('Not set') : ['html' => Html::tag('time',

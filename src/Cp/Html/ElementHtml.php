@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CraftCms\Cms\Cp\Html;
 
+use BackedEnum;
 use CraftCms\Cms\Asset\Elements\Asset;
 use CraftCms\Cms\Component\Contracts\Actionable;
 use CraftCms\Cms\Component\Contracts\Chippable;
@@ -213,7 +214,7 @@ readonly class ElementHtml
                     $labelHtml .= Html::beginTag('div', ['class' => 'indicators']).
                         implode('', array_map(function (array $indicator) {
                             $color = $indicator['iconColor'] ?? null;
-                            if ($color instanceof Color) {
+                            if ($color instanceof BackedEnum) {
                                 $color = $color->value;
                             }
 

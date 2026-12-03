@@ -35,7 +35,7 @@
         id: 'maintenance',
         label: t('Maintenance Mode'),
         icon: 'person-digging',
-        fill: 'yellow',
+        fill: 'warning',
         filled: true,
       });
     }
@@ -45,7 +45,7 @@
         id: 'dev-mode',
         label: t('Dev Mode'),
         icon: 'code',
-        fill: 'yellow',
+        fill: 'warning',
         filled: true,
       });
 

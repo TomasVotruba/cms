@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CraftCms\Cms\Release\Enums;
 
+use CraftCms\Cms\Cp\Enums\Variant;
 use CraftCms\Cms\Shared\Enums\Color;
 
 use function CraftCms\Cms\t;
@@ -27,13 +28,13 @@ enum ReleaseStatus: string
         };
     }
 
-    public function color(): Color
+    public function color(): Color|Variant
     {
         return match ($this) {
             self::Draft => Color::Gray,
-            self::Scheduled, self::Publishing => Color::Sky,
-            self::Published => Color::Emerald,
-            self::Failed => Color::Red,
+            self::Scheduled, self::Publishing => Variant::Info,
+            self::Published => Variant::Success,
+            self::Failed => Variant::Danger,
         };
     }
 
