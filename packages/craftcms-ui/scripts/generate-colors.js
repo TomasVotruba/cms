@@ -4,6 +4,10 @@ import {fileURLToPath, pathToFileURL} from 'url';
 import {transformSync} from 'esbuild';
 import {format} from 'vite-plus/fmt';
 import {
+  lightTheme,
+  stops as stopNames,
+} from '../src/styles/color-definitions.js';
+import {
   BLACK_CONTENTS_SELECTOR,
   NEUTRAL_CARD_SELECTOR,
   writeFileIfChanged,
@@ -62,16 +66,15 @@ const themes = {
   light: {
     fillNormal: (color, bright) =>
       towardSurface(`var(--color-${color}-100)`, bright ? 80 : 60),
-    fillLoud: (color, bright, deep) =>
-      vivid(
-        bright
-          ? `var(--color-${color}-200)`
-          : deep
-            ? `var(--color-${color}-600)`
-            : `color-mix(in oklab, var(--color-${color}-600), var(--color-${color}-500))`
-      ),
-    borderLoud: (color, bright, deep) =>
-      `color-mix(in oklab, ${themes.light.fillLoud(color, bright, deep)}, black 35%)`,
+    fillLoud: (color, bright) =>
+      bright
+        ? vivid(`var(--color-${color}-200)`, MAX_BOOST)
+        : vivid(
+            `color-mix(in oklab, var(--color-${color}-600), var(--color-${color}-500))`,
+            solidBoost(color)
+          ),
+    borderLoud: (color, bright) =>
+      `color-mix(in oklab, ${themes.light.fillLoud(color, bright)}, black 35%)`,
     onLoud: (color, bright) =>
       bright ? `var(--color-${color}-950)` : 'var(--color-white)',
   },
@@ -88,12 +91,99 @@ function towardSurface(color, percent) {
   return `color-mix(in oklab, ${color}, var(--c-surface-default) ${percent}%)`;
 }
 
+/** How much a solid's chroma is raised, at most, and the chroma it stops at. */
+const MAX_BOOST = 1.4;
+const MAX_CHROMA = 0.2;
+
 /** More saturated at the same lightness, so solids read vivid. */
-function vivid(color) {
-  return `oklch(from ${color} l max(c, min(c * 1.4, 0.2)) h)`;
+function vivid(color, boost) {
+  return `oklch(from ${color} l max(c, min(c * ${boost}, ${MAX_CHROMA})) h)`;
 }
 
-function colorScale(color, theme, brightColors, deepColors = []) {
+/** Each light-theme scale's stops, as hex values. */
+const lightStops = Object.fromEntries(
+  lightTheme.contrastColors
+    .filter((color) => color.values)
+    .map((color) => [
+      color.name,
+      Object.fromEntries(
+        color.values.map(({value}, index) => [stopNames[index], value])
+      ),
+    ])
+);
+
+/**
+ * The largest boost, up to MAX_BOOST, that keeps white text at 4.5:1 on a
+ * scale's light-theme solid. Raising chroma at the same oklch lightness raises
+ * WCAG luminance for some hues (greens most), so a flat boost can lift a solid
+ * past what white text can sit on.
+ */
+function solidBoost(color) {
+  const stops = lightStops[color];
+  const [a, b] = [stops['600'], stops['500']].map(hexToOklab);
+  const mix = a.map((value, index) => (value + b[index]) / 2);
+
+  for (let boost = MAX_BOOST; boost > 1; boost = round(boost - 0.05)) {
+    if (contrastWithWhite(oklabToRgb(vividOklab(mix, boost))) >= 4.5) {
+      return boost;
+    }
+  }
+
+  return 1;
+}
+
+function round(value) {
+  return Math.round(value * 100) / 100;
+}
+
+function vividOklab([l, a, b], boost) {
+  const chroma = Math.hypot(a, b);
+  const hue = Math.atan2(b, a);
+  const boosted = Math.max(chroma, Math.min(chroma * boost, MAX_CHROMA));
+  return [l, boosted * Math.cos(hue), boosted * Math.sin(hue)];
+}
+
+const toLinear = (c) =>
+  c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const fromLinear = (c) =>
+  c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+
+function hexToOklab(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) =>
+    toLinear(parseInt(hex.slice(i, i + 2), 16) / 255)
+  );
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+
+/** An sRGB color, clipped to the gamut and rounded to 8 bits, as it renders. */
+function oklabToRgb([L, A, B]) {
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map(
+    (c) =>
+      Math.round(Math.min(1, Math.max(0, fromLinear(Math.max(0, c)))) * 255) /
+      255
+  );
+}
+
+function contrastWithWhite(rgb) {
+  const [r, g, b] = rgb.map(toLinear);
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+}
+
+function colorScale(color, theme, brightColors) {
   switch (color) {
     case 'white':
       return {
@@ -123,14 +213,13 @@ function colorScale(color, theme, brightColors, deepColors = []) {
       const {fill, border, foreground} = colorIncrements;
       const stops = themes[theme];
       const bright = brightColors.includes(color);
-      const deep = deepColors.includes(color);
       return {
         fillQuiet: `var(--color-${color}-${fill.quiet})`,
         fillNormal: stops.fillNormal(color, bright),
-        fillLoud: stops.fillLoud(color, bright, deep),
+        fillLoud: stops.fillLoud(color, bright),
         borderQuiet: quietBorder(`var(--color-${color}-${border.quiet})`),
         borderNormal: `var(--color-${color}-${border.normal})`,
-        borderLoud: stops.borderLoud(color, bright, deep),
+        borderLoud: stops.borderLoud(color, bright),
         onQuiet: `var(--color-${color}-${foreground.quiet})`,
         onNormal: `var(--color-${color}-${foreground.normal})`,
         onLoud: stops.onLoud(color, bright),
@@ -149,7 +238,7 @@ function ownScales(paletteColors, semanticColors) {
     .filter((meaning) => !paletteColors.includes(meaning));
 }
 
-function buildColorableTokens(paletteColors, theme, brightColors, deepColors) {
+function buildColorableTokens(paletteColors, theme, brightColors) {
   return paletteColors
     .map((color) => {
       if (theme === 'dark' && color === 'white') {
@@ -158,10 +247,7 @@ function buildColorableTokens(paletteColors, theme, brightColors, deepColors) {
       if (theme === 'dark' && color === 'black') {
         return colorTokens(color, darkerBlackScale());
       }
-      return colorTokens(
-        color,
-        colorScale(color, theme, brightColors, deepColors)
-      );
+      return colorTokens(color, colorScale(color, theme, brightColors));
     })
     .join('\n\n');
 }
@@ -254,12 +340,7 @@ function buildStyleBlock(color) {
 }`;
 }
 
-function generateStyles(
-  paletteColors,
-  semanticColors,
-  brightColors,
-  deepColors
-) {
+function generateStyles(paletteColors, semanticColors, brightColors) {
   const scales = [
     ...paletteColors,
     ...ownScales(paletteColors, semanticColors),
@@ -276,12 +357,12 @@ function generateStyles(
 */
 :root,
 [data-theme='light'] {
-${buildColorableTokens(scales, 'light', brightColors, deepColors)}
+${buildColorableTokens(scales, 'light', brightColors)}
 }
 
 [data-theme='dark'],
 ${BLACK_CONTENTS_SELECTOR} {
-${buildColorableTokens(scales, 'dark', brightColors, deepColors)}
+${buildColorableTokens(scales, 'dark', brightColors)}
 }
 
 /*
@@ -399,13 +480,12 @@ ${variants}
 }
 
 export default async function main() {
-  const {paletteColors, semanticColors, brightColors, deepColors} =
-    await loadColorData();
+  const {paletteColors, semanticColors, brightColors} = await loadColorData();
 
   const [css, lit] = await Promise.all([
     formatOutput(
       OUT_FILE,
-      generateStyles(paletteColors, semanticColors, brightColors, deepColors)
+      generateStyles(paletteColors, semanticColors, brightColors)
     ),
     formatOutput(
       OUT_LIT_FILE,

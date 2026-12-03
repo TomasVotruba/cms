@@ -617,7 +617,8 @@
     var(--c-surface-default) 60%
   );
   --c-color-success-fill-loud: oklch(
-    from var(--color-success-600) l max(c, min(c * 1.4, 0.2)) h
+    from color-mix(in oklab, var(--color-success-600), var(--color-success-500))
+      l max(c, min(c * 1.25, 0.2)) h
   );
   --c-color-success-border-quiet: color-mix(
     in srgb,
@@ -627,7 +628,11 @@
   --c-color-success-border-normal: var(--color-success-600);
   --c-color-success-border-loud: color-mix(
     in oklab,
-    oklch(from var(--color-success-600) l max(c, min(c * 1.4, 0.2)) h),
+    oklch(
+      from
+        color-mix(in oklab, var(--color-success-600), var(--color-success-500))
+        l max(c, min(c * 1.25, 0.2)) h
+    ),
     black 35%
   );
   --c-color-success-on-quiet: var(--color-success-800);
