@@ -71,7 +71,7 @@
   <template v-if="allMigrations.length">
     <template v-if="newMigrations.length">
       <Form :action="migrationsController()" method="post">
-        <craft-button type="submit" variant="accent">
+        <craft-button type="submit">
           {{ t('Apply new migrations') }}
         </craft-button>
       </Form>

@@ -28,7 +28,7 @@ while keeping the legacy call-site contract:
 - the label is a slotted `<span class="label">` (so `.find('.label')` works);
 - a `class`-attribute observer mirrors the legacy style classes onto the
   component's properties: `disabled`/`loading` → the properties,
-  `submit` → `variant="accent"`, `secondary` → `appearance="outline"`,
+  `submit` → `variant="primary"`, `secondary` → `appearance="outline"`,
   `small`/`big` → `size`. The classes stay on the element (some double as
   selectors); sync is one-way, class list → properties.
 - Only the Yii2 adapter loads `compat.ts`, along with its `ui.js`, which

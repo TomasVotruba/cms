@@ -54,7 +54,7 @@
               :options="schemaOptions"
             />
 
-            <craft-button type="submit" variant="accent">
+            <craft-button type="submit">
               {{ t('Go') }}
             </craft-button>
           </form>

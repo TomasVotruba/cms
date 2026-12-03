@@ -881,7 +881,6 @@
 
         <craft-callout
           v-if="payload.notice"
-          variant="accent"
           icon="edit"
           rounded="none"
           appearance="fill"

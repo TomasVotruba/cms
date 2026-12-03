@@ -226,7 +226,6 @@
         <h1 class="text-2xl font-semibold">{{ headingText }}</h1>
         <craft-button
           type="button"
-          variant="accent"
           .loading="isUpdatingAll"
           @click="startUpdateAll"
         >

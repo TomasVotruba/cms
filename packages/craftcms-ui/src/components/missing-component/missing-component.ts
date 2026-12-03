@@ -27,7 +27,7 @@ export default class CraftMissingComponent extends LitElement {
 
     .error {
       margin: 0;
-      color: var(--error-color, var(--c-color-danger-on-quiet));
+      color: var(--c-color-danger-on-quiet);
     }
 
     .install-plugin {

@@ -229,7 +229,7 @@ export const WithFooter: Story = {
       <craft-button slot="secondary-action" appearance="plain">
         Cancel
       </craft-button>
-      <craft-button slot="primary-action" variant="accent">Save</craft-button>
+      <craft-button slot="primary-action">Save</craft-button>
     </craft-pane>
   `,
 };
@@ -245,7 +245,7 @@ export const WithFooterActions: Story = {
       >
         <craft-button appearance="plain">Discard</craft-button>
         <craft-button appearance="outline">Save and continue</craft-button>
-        <craft-button variant="accent">Save</craft-button>
+        <craft-button>Save</craft-button>
       </div>
     </craft-pane>
   `,
@@ -271,7 +271,7 @@ export const FullComposition: Story = {
       <craft-button slot="secondary-action" appearance="plain">
         Cancel
       </craft-button>
-      <craft-button slot="primary-action" variant="accent">Save</craft-button>
+      <craft-button slot="primary-action">Save</craft-button>
     </craft-pane>
   `,
 };

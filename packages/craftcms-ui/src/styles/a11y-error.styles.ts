@@ -24,8 +24,8 @@ export default css`
       padding-inline: 0.5em;
       inset-block-start: -2px;
       inset-inline-start: 0;
-      background: var(--c-color-danger-bg-emphasis);
-      color: white;
+      background: var(--c-color-danger-fill-loud);
+      color: var(--c-color-danger-on-loud);
       transform: translateX(-100%);
     }
   }

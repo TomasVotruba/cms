@@ -108,11 +108,7 @@ export default class CraftLoginResetPassword extends LitElement {
           </craft-field-group>
 
           <div class="auth-form__actions">
-            <craft-button
-              type="submit"
-              variant="accent"
-              ?loading="${this._busy}"
-            >
+            <craft-button type="submit" ?loading="${this._busy}">
               ${t('Reset password')}
             </craft-button>
           </div>

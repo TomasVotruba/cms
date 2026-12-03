@@ -40,7 +40,7 @@ Everything else — buttons, chips, cards, menus, overlays — has no value to b
 Alongside the wrappers, `craft-elements.d.ts` declares every `craft-*` element to Vue, so templates get type-checking and autocomplete on elements used directly:
 
 ```html
-<craft-button variant="accent" @click="save">Save</craft-button>
+<craft-button @click="save">Save</craft-button>
 ```
 
 Without it, Vue treats an unknown custom element as untyped and a misspelled attribute passes silently.

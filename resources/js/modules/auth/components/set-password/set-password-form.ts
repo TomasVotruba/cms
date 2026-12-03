@@ -55,7 +55,6 @@ export default class CraftSetPasswordForm extends LitElement {
           <div class="auth-form__actions">
             <craft-button
               type="submit"
-              variant="accent"
               ?loading="${this._busy}"
               style="width: 100%"
             >

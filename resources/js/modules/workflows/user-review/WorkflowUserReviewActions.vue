@@ -301,7 +301,7 @@
   }
 
   .workflow-user-review-actions__choice small {
-    color: var(--c-color-neutral-text);
+    color: var(--c-text-quiet);
   }
 
   .workflow-user-review-actions__footer {

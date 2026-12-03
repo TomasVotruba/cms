@@ -21,12 +21,7 @@
   <Form :action="ConfigSyncController.index()" v-slot="{processing}">
     <input type="hidden" name="return" :value="returnTo" />
     <input type="hidden" name="force" value="1" v-if="force" />
-    <craft-button
-      type="submit"
-      variant="accent"
-      .loading="processing"
-      v-bind="$attrs"
-    >
+    <craft-button type="submit" .loading="processing" v-bind="$attrs">
       <slot name="label">
         {{ label }}
       </slot>
