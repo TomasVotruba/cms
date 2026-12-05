@@ -16,7 +16,7 @@ use craft\web\twig\AllowedInSandbox;
  * @author Pixel & Tonic, Inc. <support@pixelandtonic.com>
  * @since 3.0.0
  */
-class OptionData implements Serializable
+class OptionData implements Serializable, \Stringable
 {
     /**
      * @var string|null

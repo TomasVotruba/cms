@@ -14,7 +14,7 @@ namespace craft\test\mockclasses;
  * @author Global Network Group | Giel Tettelaar <giel@yellowflash.net>
  * @since 3.2
  */
-class ToString
+class ToString implements \Stringable
 {
     /**
      * @var string

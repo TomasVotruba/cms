@@ -5,6 +5,9 @@ declare(strict_types=1);
 use Rector\Config\RectorConfig;
 use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
+use Rector\Php80\Rector\Catch_\RemoveUnusedVariableInCatchRector;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
+use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -24,5 +27,18 @@ return RectorConfig::configure()
         ClosureToArrowFunctionRector::class => [
             __DIR__ . '/src/base/ApplicationTrait.php',
         ],
+
+        // promoted properties would lose their documented descriptions
+        ClassPropertyAssignToConstructorPromotionRector::class,
+
+        // the caught exception is used after the catch block
+        RemoveUnusedVariableInCatchRector::class => [
+            __DIR__ . '/src/helpers/DateTimeHelper.php',
+        ],
+
+        // @var type narrowing would be lost inside the match arm
+        ChangeSwitchToMatchRector::class => [
+            __DIR__ . '/src/elements/Entry.php',
+        ],
     ])
-    ->withPhpSets(php74: true);
+    ->withPhpSets(php80: true);

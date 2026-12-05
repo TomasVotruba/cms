@@ -356,7 +356,7 @@ class CustomField extends BaseField
             $field = $this->getField();
             // include field type display name in the field layout designer's keywords
             $fieldTypeKeyword = [$field->displayName()];
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // fail silently
         }
 
@@ -596,7 +596,7 @@ class CustomField extends BaseField
         return ArrayHelper::merge($attributes, [
             'id' => "{$field->handle}-field",
             'data' => [
-                'type' => get_class($field),
+                'type' => $field::class,
             ],
         ]);
     }

@@ -25,7 +25,7 @@ use yii\base\UnknownMethodException;
  * @author Pixel & Tonic, Inc. <support@pixelandtonic.com>
  * @since 5.7.0
  */
-class JsonData extends BaseObject implements ArrayAccess, IteratorAggregate, Serializable, AllowableInSandbox
+class JsonData extends BaseObject implements ArrayAccess, IteratorAggregate, Serializable, AllowableInSandbox, \Stringable
 {
     public function __construct(
         private mixed $value,

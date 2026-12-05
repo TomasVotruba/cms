@@ -45,7 +45,8 @@ class EntryType extends Model implements
     Indicative,
     Colorable,
     Actionable,
-    Describable
+    Describable,
+    \Stringable
 {
     /**
      * @inheritdoc
